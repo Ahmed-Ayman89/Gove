@@ -6,17 +6,23 @@ class AuthCubit extends Cubit<AuthState> {
   final AuthRepository repository;
   AuthCubit(this.repository) : super(AuthInitial());
 
-  //checkEmail
+  // ✅ checkEmail
   Future<void> checkEmail(String email) async {
     emit(AuthLoading());
+    print("🔵 Sending checkEmail request with email: $email");
 
     try {
       final response = await repository.checkEmail(email);
 
+      print("==================== DEBUG (checkEmail) ====================");
+      print("Status Code: ${response.statusCode}");
+      print("Data Type: ${response.data.runtimeType}");
+      print("Data: ${response.data}");
+      print("===========================================================");
+
       final data = response.data;
       String message = '';
 
-      // Check if data is a Map
       if (data is Map<String, dynamic>) {
         message = data['message']?.toString() ?? '';
       } else if (data is String) {
@@ -44,16 +50,23 @@ class AuthCubit extends Cubit<AuthState> {
     }
   }
 
-  //  login
+  // ✅ login
   Future<void> login(String email, String password) async {
     emit(AuthLoading());
-    final response = await repository.login(email, password);
+    print(
+        "🟢 Sending login request with email: $email and password: $password");
 
     try {
+      final response = await repository.login(email, password);
+
+      print("==================== DEBUG (login) ====================");
+      print("Status Code: ${response.statusCode}");
+      print("Data Type: ${response.data.runtimeType}");
+      print("Data: ${response.data}");
+      print("=======================================================");
+
       final data = response.data;
-      final message = (data is Map)
-          ? data['message'] ?? ''
-          : data.toString(); // fallback لو مش Map
+      final message = (data is Map) ? data['message'] ?? '' : data.toString();
 
       if (response.statusCode == 200) {
         emit(const AuthSuccess("Login successful"));

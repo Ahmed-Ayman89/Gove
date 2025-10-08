@@ -5,6 +5,7 @@ import 'package:flutter_application_1/feathuer/Auth/data/repo/Auth_repo.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../manager/auth_cubit.dart';
 import '../manager/auth_state.dart';
+import 'welcome_view.dart';
 
 class LoginView extends StatefulWidget {
   final String email;
@@ -44,7 +45,6 @@ class _LoginViewState extends State<LoginView> {
                   ),
                 );
               } else {
-                // إغلاق الـ loading dialog إذا كان مفتوحاً
                 if (_isDialogShowing) {
                   Navigator.of(context, rootNavigator: true).pop();
                   _isDialogShowing = false;
@@ -53,6 +53,11 @@ class _LoginViewState extends State<LoginView> {
                 if (state is AuthSuccess) {
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(content: Text("Login successful ✅")),
+                  );
+
+                  Navigator.pushReplacement(
+                    context,
+                    MaterialPageRoute(builder: (_) => const WelcomeView()),
                   );
                 } else if (state is AuthError) {
                   ScaffoldMessenger.of(context).showSnackBar(
